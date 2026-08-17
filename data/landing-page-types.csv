@@ -1,0 +1,8 @@
+page_type,pages,cost_inr,pct_spend,clicks,impressions,ctr_pct,cpc_inr
+Product pages,3830,7032640,92.9,1077334,83111778,1.30,6.53
+Collection pages,149,320262,4.2,79567,5881713,1.35,4.03
+Home page,4,182281,2.4,28971,4680987,0.62,6.29
+{ignore} broken URL,1,32289,0.4,18561,266144,6.97,1.74
+/en-us/ locale variants,189,176,0.0,3,772,0.39,58.55
+/pages/,4,125,0.0,4,249,1.61,31.29
+/blogs/,9,0,0.0,0,88,0.00,

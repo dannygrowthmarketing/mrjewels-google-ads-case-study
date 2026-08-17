@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MR Jewels — Google Ads Performance Review · All Time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  color-scheme: dark;
+  --bg:#0c0b09;
+  --surface-1:#15130f;        /* chart surface — palette validated against this */
+  --surface-2:#1c1a14;
+  --border:#2a2620;
+  --border-soft:#211e18;
+  --ink:#f4efe4;
+  --ink-2:#a8a191;
+  --ink-3:#736d60;
+  --accent:#d4af37;           /* CHROME ONLY — rules, kickers, hero underline. Never a data mark. */
+  --accent-dim:#8a7328;
+
+  /* categorical series — validated dark palette, fixed order, never cycled */
+  --s1:#af9128;  /* gold     */
+  --s2:#2f8dd1;  /* sapphire */
+  --s3:#339c69;  /* emerald  */
+  --s4:#ec3747;  /* ruby     */
+  --s5:#9c5eee;  /* amethyst */
+  --s6:#03999d;  /* teal     */
+
+  /* status — reserved, never used as a series */
+  --good:#0ca30c; --warning:#fab219; --serious:#ec835a; --critical:#d03b3b;
+
+  --grid:#241f18;
+  --r:14px;
+  --maxw:1220px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-size:15px;line-height:1.62;font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1100px 500px at 78% -8%, rgba(212,175,55,.055), transparent 62%);
+  background-attachment:fixed;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+h1,h2,h3,.serif{font-family:'Instrument Serif','Playfair Display',Georgia,serif;font-weight:400;letter-spacing:.1px}
+
+/* ============ TOP BAR ============ */
+.topbar{
+  position:sticky;top:0;z-index:60;background:rgba(12,11,9,.86);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border-soft);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .mark{
+  width:26px;height:26px;flex:none;border-radius:6px;
+  background:linear-gradient(140deg,#d4af37,#8a7328 62%,#4a3c14);
+  display:grid;place-items:center;font-size:11px;font-weight:700;color:#17140c;letter-spacing:-.4px
+}
+.brand b{font-weight:600;font-size:14px;letter-spacing:.9px;white-space:nowrap}
+.brand span{color:var(--ink-3);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.topbar nav::-webkit-scrollbar{display:none}
+.topbar nav a{
+  color:var(--ink-3);text-decoration:none;font-size:12.5px;padding:6px 10px;border-radius:8px;white-space:nowrap;
+  transition:color .16s,background .16s
+}
+.topbar nav a:hover,.topbar nav a.on{color:var(--ink);background:var(--surface-2)}
+@media(max-width:900px){.topbar nav{display:none}.brand span{display:none}}
+
+/* ============ HERO ============ */
+.hero{padding:70px 0 46px;border-bottom:1px solid var(--border-soft)}
+.kicker{
+  font-size:11px;letter-spacing:2.6px;text-transform:uppercase;color:var(--accent);
+  font-weight:600;margin-bottom:20px;display:flex;align-items:center;gap:11px
+}
+.kicker::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--accent-dim),transparent)}
+.hero h1{font-size:clamp(38px,7.2vw,68px);line-height:1.04;margin:0 0 20px;max-width:19ch}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero .lede{font-size:clamp(15px,2.1vw,18px);color:var(--ink-2);max-width:64ch;margin:0 0 30px;font-weight:300}
+.hero .lede b{color:var(--ink);font-weight:500}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font-size:11.5px;color:var(--ink-2);border:1px solid var(--border);border-radius:999px;
+  padding:5px 13px;background:var(--surface-1)
+}
+.chip b{color:var(--ink);font-weight:600}
+
+/* ============ SECTIONS ============ */
+section{padding:60px 0;border-bottom:1px solid var(--border-soft)}
+.sec-head{margin-bottom:30px}
+.sec-num{font-size:11px;letter-spacing:2.4px;color:var(--accent);font-weight:600;text-transform:uppercase}
+.sec-head h2{font-size:clamp(26px,4.2vw,40px);margin:9px 0 12px;line-height:1.12;max-width:22ch}
+.sec-head p{color:var(--ink-2);max-width:70ch;margin:0;font-weight:300;font-size:15.5px}
+
+/* ============ TILES ============ */
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}
+.tiles.t3{grid-template-columns:repeat(3,1fr)}
+.tiles.t5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:880px){.tiles,.tiles.t3,.tiles.t5{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:430px){.tiles,.tiles.t3,.tiles.t5{grid-template-columns:1fr}}
+.tile{
+  background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r);
+  padding:18px 18px 16px;position:relative;overflow:hidden
+}
+.tile::before{content:"";position:absolute;inset:0 auto auto 0;width:2px;height:100%;background:var(--rail,var(--border))}
+.tile .lab{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:9px}
+.tile .val{font-size:clamp(25px,4.3vw,33px);font-weight:600;line-height:1.06;letter-spacing:-.9px;font-variant-numeric:proportional-nums}
+.tile .val small{font-size:.52em;font-weight:500;color:var(--ink-2);letter-spacing:0}
+.tile .sub{font-size:12.2px;color:var(--ink-3);margin-top:7px;line-height:1.45}
+.tile .sub .up{color:var(--good);font-weight:600}
+.tile .sub .dn{color:var(--critical);font-weight:600}
+
+/* ============ CARD / CHART ============ */
+.card{
+  background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r);
+  padding:20px 20px 16px;margin-top:14px
+}
+.card > h3{font-size:19px;margin:0 0 4px;letter-spacing:.2px}
+.card .csub{font-size:12.8px;color:var(--ink-3);margin:0 0 18px;max-width:78ch;line-height:1.5}
+.grid2{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:14px}
+.grid2.a{grid-template-columns:1.35fr 1fr}
+.grid2.b{grid-template-columns:1fr 1.35fr}
+@media(max-width:900px){.grid2,.grid2.a,.grid2.b{grid-template-columns:1fr}}
+.grid2 .card{margin-top:0}
+.grid2 > *,.act-row > *,.card{min-width:0}
+.tiles > *{min-width:0}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 14px;font-size:12.2px;color:var(--ink-2)}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
+.legend .sw{display:flex;align-items:center}
+
+/* svg chart chrome */
+svg{display:block;width:100%;height:auto;overflow:visible}
+.axis-line{stroke:var(--grid);stroke-width:1}
+.grid-line{stroke:var(--grid);stroke-width:1}
+.tick{fill:var(--ink-3);font-size:10.5px;font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums}
+.lab-in{fill:var(--ink);font-size:11.5px;font-family:'Inter',sans-serif;font-weight:500}
+.lab-mut{fill:var(--ink-2);font-size:11px;font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums}
+.val-lab{fill:var(--ink);font-size:11.5px;font-weight:600;font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums}
+.hit{fill:transparent;cursor:pointer}
+
+/* tooltip */
+#tip{
+  position:fixed;z-index:200;pointer-events:none;opacity:0;transform:translate(-50%,-118%);
+  background:#211d16;border:1px solid #3a342a;border-radius:10px;padding:9px 12px;
+  font-size:12.4px;line-height:1.55;box-shadow:0 12px 34px rgba(0,0,0,.6);transition:opacity .1s;max-width:260px
+}
+#tip b{color:var(--ink);display:block;margin-bottom:3px;font-size:12.8px;font-weight:600}
+#tip .r{display:flex;justify-content:space-between;gap:16px;color:var(--ink-2)}
+#tip .r span:last-child{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+#tip i{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:6px}
+
+/* ============ TABLES ============ */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:6px;border-radius:10px;border:1px solid var(--border-soft)}
+@media(max-width:760px){
+  .tbl-wrap{-webkit-mask-image:linear-gradient(90deg,#000 84%,rgba(0,0,0,.22));mask-image:linear-gradient(90deg,#000 84%,rgba(0,0,0,.22))}
+  .swipe{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink-3);margin-top:8px;display:block}
+}
+.swipe{display:none}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}
+thead th{
+  text-align:left;padding:10px 13px;font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600;background:var(--surface-2);border-bottom:1px solid var(--border);white-space:nowrap
+}
+tbody td{padding:10px 13px;border-bottom:1px solid var(--border-soft);color:var(--ink-2);white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(212,175,55,.035)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.name{color:var(--ink);font-weight:500}
+tbody tr.tot td{background:var(--surface-2);color:var(--ink);font-weight:600;border-top:1px solid var(--border)}
+.dot{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:8px;vertical-align:0}
+
+details.tv{margin-top:12px}
+details.tv summary{
+  cursor:pointer;font-size:11.5px;color:var(--ink-3);letter-spacing:.8px;text-transform:uppercase;
+  font-weight:600;list-style:none;padding:7px 0;user-select:none
+}
+details.tv summary::-webkit-details-marker{display:none}
+details.tv summary::before{content:"▸ ";color:var(--accent-dim)}
+details.tv[open] summary::before{content:"▾ "}
+details.tv summary:hover{color:var(--ink-2)}
+
+/* ============ CALLOUT ============ */
+.callout{
+  border:1px solid var(--border);border-left:2px solid var(--accent);border-radius:var(--r);
+  background:linear-gradient(100deg,rgba(212,175,55,.075),var(--surface-1) 46%);
+  padding:22px 24px;margin-top:18px
+}
+.callout h4{margin:0 0 8px;font-size:16px;font-weight:600;color:var(--ink);letter-spacing:.1px}
+.callout p{margin:0;color:var(--ink-2);font-size:14.4px;max-width:78ch;font-weight:300}
+.callout p + p{margin-top:9px}
+.callout b{color:var(--ink);font-weight:600}
+.callout.warn{border-left-color:var(--critical);background:linear-gradient(100deg,rgba(208,59,59,.08),var(--surface-1) 46%)}
+.callout.good{border-left-color:var(--good);background:linear-gradient(100deg,rgba(12,163,12,.08),var(--surface-1) 46%)}
+
+/* ============ ACTIONS ============ */
+.act{display:grid;gap:12px;margin-top:6px}
+.act-row{
+  display:grid;grid-template-columns:44px 1fr 152px;gap:18px;align-items:start;
+  background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px
+}
+@media(max-width:760px){.act-row{grid-template-columns:36px 1fr;gap:14px}.act-row .impact{grid-column:2}}
+.act-row .no{
+  font-family:'Instrument Serif',serif;font-size:30px;color:var(--accent-dim);line-height:1;padding-top:2px
+}
+.act-row h4{margin:0 0 6px;font-size:16.5px;font-weight:600;letter-spacing:.1px}
+.act-row p{margin:0;color:var(--ink-2);font-size:14px;font-weight:300;max-width:72ch}
+.act-row .impact{border-left:1px solid var(--border);padding-left:16px}
+@media(max-width:760px){.act-row .impact{border-left:none;padding-left:0;border-top:1px solid var(--border);padding-top:11px;margin-top:4px}}
+.act-row .impact .l{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:4px}
+.act-row .impact .v{font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.3px}
+.act-row .impact .h{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.badge{
+  display:inline-block;font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;
+  padding:3px 8px;border-radius:5px;margin-left:9px;vertical-align:2px
+}
+.badge.p0{background:rgba(208,59,59,.16);color:#f08a8a;border:1px solid rgba(208,59,59,.34)}
+.badge.p1{background:rgba(250,178,25,.14);color:#e3ba63;border:1px solid rgba(250,178,25,.3)}
+.badge.p2{background:rgba(47,141,209,.14);color:#79b6e6;border:1px solid rgba(47,141,209,.3)}
+
+.hscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.hscroll > div{min-width:660px}
+@media(min-width:820px){.hscroll > div{min-width:0}}
+
+/* heatmap scale legend */
+.scale{display:flex;align-items:center;gap:9px;font-size:11px;color:var(--ink-3);margin-bottom:14px;flex-wrap:wrap}
+.scale .bar{display:flex;height:9px;border-radius:3px;overflow:hidden;width:180px}
+.scale .bar i{flex:1}
+
+footer{padding:44px 0 70px;color:var(--ink-3);font-size:12.5px}
+footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
+footer b{color:var(--ink-2);font-weight:500}
+.note{font-size:12px;color:var(--ink-3);margin-top:11px;line-height:1.55;font-style:italic}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body data-palette="#af9128,#2f8dd1,#339c69,#ec3747,#9c5eee,#03999d">
+<div id="tip" role="status" aria-live="polite"></div>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark">MR</div>
+      <b>MR JEWELS</b>
+      <span>· Google Ads Performance Review</span>
+    </div>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#mix">Channel mix</a>
+      <a href="#arc">The arc</a>
+      <a href="#revenue">Revenue</a>
+      <a href="#tracking">Tracking</a>
+      <a href="#demand">Demand</a>
+      <a href="#destination">Destination</a>
+      <a href="#audience">Audience</a>
+      <a href="#actions">Actions</a>
+    </nav>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">All-time account review · 9 Jul 2024 – 17 Aug 2026</div>
+    <h1>₹2.82 crore of revenue.<br><em>44% of it</em> from 8% of the budget.</h1>
+    <p class="lede">Across 26 months, 30 campaigns and 8.6 lakh unique search terms, this account turned <b>₹62,89,776 of spend into 5,028 purchases worth ₹2.82 crore — a blended 4.48× return</b>. But Performance Max, on 8.1% of the budget, produced 43.8% of that revenue at <b>24.3×</b>, while everything else returned <b>2.74×</b>. This review reconciles eight exports and shows where the next rupee should go.</p>
+    <div class="meta">
+      <span class="chip">Account <b>530-183-4495</b></span>
+      <span class="chip">Spend <b>₹62,89,776</b></span>
+      <span class="chip">Revenue <b>₹2.82 Cr</b></span>
+      <span class="chip">Blended ROAS <b>4.48×</b></span>
+      <span class="chip">Purchases <b>5,028</b></span>
+      <span class="chip">AOV <b>₹5,609</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 01 OVERVIEW ================= -->
+<section id="overview">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 — The account at a glance</div>
+      <h2>Everything, in eight numbers</h2>
+      <p>All-time totals reconciled across the overview cards, the 15.8-lakh-row search terms report, the landing page report and the conversions summary. Reach is not the constraint here — 6.7 crore impressions is a large audience for a single-showroom Bengaluru jeweller. Revenue is not the constraint either. Attribution is.</p>
+    </div>
+
+    <div class="tiles">
+      <div class="tile" style="--rail:var(--accent-dim)">
+        <div class="lab">Total spend</div>
+        <div class="val">₹62.9<small> L</small></div>
+        <div class="sub">₹62,89,776 across 26 months</div>
+      </div>
+      <div class="tile" style="--rail:var(--s3)">
+        <div class="lab">Conversions</div>
+        <div class="val">7,020</div>
+        <div class="sub">0.41% of clicks</div>
+      </div>
+      <div class="tile" style="--rail:var(--s2)">
+        <div class="lab">Blended CPA</div>
+        <div class="val">₹896</div>
+        <div class="sub"><span class="up">₹303</span> in Aug 2026 — best month on record</div>
+      </div>
+      <div class="tile" style="--rail:var(--s5)">
+        <div class="lab">Blended ROAS</div>
+        <div class="val">4.48<small>×</small></div>
+        <div class="sub">₹2.82 Cr revenue on ₹62.9 L spend</div>
+      </div>
+    </div>
+    <div class="tiles" style="margin-top:12px">
+      <div class="tile" style="--rail:var(--s3)">
+        <div class="lab">Revenue</div>
+        <div class="val">₹2.82<small> Cr</small></div>
+        <div class="sub">Purchase conversion value, all time</div>
+      </div>
+      <div class="tile">
+        <div class="lab">Purchases</div>
+        <div class="val">5,028</div>
+        <div class="sub">71.6% of all recorded conversions</div>
+      </div>
+      <div class="tile">
+        <div class="lab">Cost per purchase</div>
+        <div class="val">₹1,251</div>
+        <div class="sub">vs ₹896 blended CPA across all actions</div>
+      </div>
+      <div class="tile">
+        <div class="lab">Average order value</div>
+        <div class="val">₹5,609</div>
+        <div class="sub">₹2.82 Cr ÷ 5,028 purchases</div>
+      </div>
+    </div>
+    <div class="tiles" style="margin-top:12px">
+      <div class="tile">
+        <div class="lab">Impressions</div>
+        <div class="val">6.73<small> Cr</small></div>
+        <div class="sub">6,73,09,769</div>
+      </div>
+      <div class="tile">
+        <div class="lab">Clicks</div>
+        <div class="val">10.8<small> L</small></div>
+        <div class="sub">CTR 1.60%</div>
+      </div>
+      <div class="tile">
+        <div class="lab">Avg. CPC</div>
+        <div class="val">₹5.83</div>
+        <div class="sub">₹2.36 on Search · ₹7.15 on Shopping</div>
+      </div>
+      <div class="tile">
+        <div class="lab">Search impr. share</div>
+        <div class="val">&lt;10<small>%</small></div>
+        <div class="sub">Below Google's reporting floor — no auction insights exist</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h4>How the exports reconcile</h4>
+      <p>The overview cards cover 9 Jul 2024 onward (₹57,77,946). The search terms report is <b>All Time</b> and picks up six earlier campaigns, taking the true account total to <b>₹62,89,776</b>. Of that, ₹39,36,329 (62.6%) is visible at search-term level, ₹16,63,213 (26.4%) sits in Google's hidden "other search terms" bucket, and ₹6,30,049 (10.0%) is Demand Gen, which reports no terms at all. Every figure in this report is stated against the layer it came from.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 CHANNEL MIX ================= -->
+<section id="mix">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 — Where the money goes</div>
+      <h2>The budget and the results point in opposite directions</h2>
+      <p>Four campaign types. Shopping takes four rupees in five and returns the most expensive conversions in the account. Search takes one rupee in a hundred and returns the cheapest — by a factor of 15.6×.</p>
+    </div>
+
+    <div class="grid2 a">
+      <div class="card">
+        <h3>Share of spend vs. share of conversions</h3>
+        <p class="csub">Same axis, same units — percentage of the account total. Where the gold bar overshoots the emerald bar, the channel is consuming more budget than it earns.</p>
+        <div class="legend" id="lg-mix"></div>
+        <div id="ch-mix"></div>
+        <details class="tv"><summary>Table view</summary><div class="tbl-wrap" id="tb-mix"></div></details>
+      </div>
+      <div class="card">
+        <h3>Cost per conversion</h3>
+        <p class="csub">One measure, one colour. Search is highlighted because it is the outlier that matters.</p>
+        <div id="ch-cpa"></div>
+        <p class="note">Shopping's CPA is 15.6× Search's on 80× the budget.</p>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <h4>The central finding</h4>
+      <p>Moving <b>10% of Shopping spend (₹5.09 L)</b> into Search at Search's historic ₹73 CPA would, at face value, buy roughly <b>6,900 additional conversions</b> — more than the account's entire all-time total. That arithmetic will not hold at scale (brand search inventory is finite, and much of Search's cheap volume is people already typing "mr jewels"), but the direction is unambiguous: the account is under-invested in captured intent and over-invested in interruption.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 THE ARC ================= -->
+<section id="arc">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 — The 26-month arc</div>
+      <h2>A dark account, a scale-up, and an August that broke the pattern</h2>
+      <p>Six months of 2024–25 had zero delivery. From June 2025 the account scaled hard. Then August 2026 produced 3.1× July's conversions on 11% <em>less</em> spend — the single most important trend line in this data.</p>
+    </div>
+
+    <div class="card">
+      <h3>Monthly spend</h3>
+      <p class="csub">Bars, one series. Hover any month for the full set of figures.</p>
+      <div id="ch-m-cost"></div>
+    </div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card">
+        <h3>Monthly conversions</h3>
+        <p class="csub">Same x-axis as above. Plotted separately, never on a second y-scale.</p>
+        <div id="ch-m-conv"></div>
+      </div>
+      <div class="card">
+        <h3>Monthly cost per conversion</h3>
+        <p class="csub">Lower is better. The line ends at its lowest point on record.</p>
+        <div id="ch-m-cpa"></div>
+      </div>
+    </div>
+    <details class="tv"><summary>Table view — monthly detail</summary><div class="tbl-wrap" id="tb-months"></div></details>
+
+    <div class="callout good">
+      <h4>August 2026 is a step change, not noise</h4>
+      <p><b>1,351 conversions at ₹303 CPA</b> against a trailing-12-month average near ₹1,200. Spend fell from ₹3,69,010 to ₹4,08,874 while output tripled. This coincides with the new <b>Search | Brand | Bangalore</b> campaign structure and the store PMax going live. It is a partial month (through 17 Aug) and should be re-measured at month close — but it is the cleanest before/after this account has ever produced, and it is the spine of the case study.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 REVENUE ================= -->
+<section id="revenue">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 — Revenue and asset quality</div>
+      <h2>One channel earns ₹24 a rupee. The rest earn ₹2.74.</h2>
+      <p>The account records ₹2.82 crore of purchase value all time. Performance Max produced ₹1.24 crore of it — 43.8% of all revenue on 8.1% of the budget. Every other channel combined returned 2.74×.</p>
+    </div>
+
+    <div class="card">
+      <h3>Return on ad spend — Performance Max vs. everything else</h3>
+      <p class="csub">Revenue ÷ spend. The account blend of 4.48× is the weighted average of these two very different businesses.</p>
+      <div id="ch-roas-split"></div>
+      <details class="tv"><summary>Table view</summary><div class="tbl-wrap" id="tb-roas-split"></div><span class="swipe">Swipe table →</span></details>
+    </div>
+
+    <div class="grid2 b">
+      <div class="card">
+        <h3>Return on ad spend by asset group</h3>
+        <p class="csub">Conversion value ÷ cost. Only groups with recorded revenue are plotted; the remaining seven returned ₹0 and are listed in the table.</p>
+        <div id="ch-roas"></div>
+      </div>
+      <div class="card">
+        <h3>The Ad Strength paradox</h3>
+        <p class="csub">Google's own asset-quality rating, plotted against the revenue each tier actually produced. The relationship is inverted.</p>
+        <div class="legend" id="lg-str"></div>
+        <div id="ch-strength"></div>
+        <p class="note">"Excellent" groups returned 4.1×. "Average" groups returned 27.4×. Ad Strength measures asset completeness, not commercial fit — worth stating plainly before anyone optimises toward the score.</p>
+      </div>
+    </div>
+    <details class="tv"><summary>Table view — all 16 asset groups</summary><div class="tbl-wrap" id="tb-ag"></div></details>
+
+    <div class="callout warn">
+      <h4>Four asset groups have zero creative</h4>
+      <p><b>Feed</b> (Sales_PMax_Hashmukh), <b>Asset Group 1</b> (Pmax_Roas_Feed_5Aug), <b>Product Based</b> (OutsideIndia) and <b>Performance Max-2</b> carry no headlines, no descriptions and no images — they run on the product feed alone. Together they consumed <b>₹25,212</b> and produced <b>₹39,023</b> of value. Every one is rated Poor, and the rating is correct.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= 05 TRACKING ================= -->
+<section id="tracking">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 — Conversion tracking</div>
+      <h2>The funnel says 5,028 people bought without adding to cart</h2>
+      <p>Purchase tracking works and carries real revenue. The stages before it do not — and four goals cannot be used for bidding at all. This is the layer everything else in the account depends on.</p>
+    </div>
+
+    <div class="grid2 a">
+      <div class="card">
+        <h3>The Sales goal funnel, all time</h3>
+        <p class="csub">Google's own conversion-goal grouping. A working e-commerce funnel narrows from left to right. This one inverts.</p>
+        <div class="legend" id="lg-funnel"></div>
+        <div id="ch-funnel"></div>
+        <p class="note">Purchases outnumber Begin checkout by 15.7× and Add to cart by 152×. In a correctly tagged store the relationship runs the other way — the cart and checkout tags are firing on a small fraction of real sessions.</p>
+      </div>
+      <div class="card">
+        <h3>Goal configuration status</h3>
+        <p class="csub">Coverage across the account's 30 campaigns, and whether each goal can drive Smart Bidding.</p>
+        <div class="tbl-wrap" id="tb-goals"></div>
+        <span class="swipe">Swipe table →</span>
+        <p class="note">Google's own banner on this screen: <em>"4 goals cannot be used for optimization because they do not have any primary conversion actions."</em></p>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <h4>Three tracking defects, in order of cost</h4>
+      <p><b>1. Lead form is a primary conversion on 13 of 30 campaigns.</b> On an e-commerce account with ₹5,609 average order value, those campaigns' Smart Bidding is optimising toward form fills rather than purchases. 1,992 of the account's 7,020 conversions — 28% — are non-purchase actions.</p>
+      <p><b>2. Purchase is missing from 3 of 30 campaigns</b> and is flagged <em>Needs attention</em>. Any campaign without it is bidding blind on the only action that produces revenue.</p>
+      <p><b>3. Add to cart and Begin checkout are both Misconfigured</b> with zero primary actions, and Begin checkout is attached to just 1 of 30 campaigns. There is no usable mid-funnel signal, which removes the obvious remarketing and value-rule levers.</p>
+    </div>
+
+    <div class="callout">
+      <h4>A correction to this report's earlier draft</h4>
+      <p>The first version of this review stated that only Performance Max reported revenue and that 81% of spend had no revenue signal. That was wrong. The conversions summary shows <b>Purchase is an account-default action carrying ₹2.82 crore across 27 of 30 campaigns</b> — the revenue signal exists and is substantial. The real problem is narrower and more fixable: the mid-funnel goals are misconfigured, and a lead-form action is competing with purchase for bidding priority on 13 campaigns.</p>
+    </div>
+
+    <div class="callout">
+      <h4>Customer lifecycle optimisation is switched off</h4>
+      <p>Both <b>Incremental conversion value for customer acquisition</b> and <b>for customer retention</b> read <em>Not set</em>, with <b>0 audience segments selected</b>. For a jeweller with a physical showroom and a repeat-purchase category, telling Google what a new customer is worth versus a returning one is one of the cheapest available uplifts — and it costs nothing but configuration.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 DEMAND ================= -->
+<section id="demand">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 — The demand side</div>
+      <h2>8.6 lakh search terms. 2,692 of them converted.</h2>
+      <p>The full all-time search terms report runs to 15,77,944 rows. Collapsed to unique terms, the distribution is brutally concentrated at the top and almost entirely inert below it.</p>
+    </div>
+
+    <div class="tiles t5">
+      <div class="tile"><div class="lab">Unique terms</div><div class="val">8.60<small> L</small></div><div class="sub">860,452 distinct queries</div></div>
+      <div class="tile"><div class="lab">Terms that converted</div><div class="val">2,692</div><div class="sub">0.31% of all terms</div></div>
+      <div class="tile" style="--rail:var(--critical)"><div class="lab">Zero-conv. spend</div><div class="val">₹25.9<small> L</small></div><div class="sub">65.8% of term-level cost</div></div>
+      <div class="tile"><div class="lab">Terms with 0 clicks</div><div class="val">86.5<small>%</small></div><div class="sub">66.6 lakh impressions, no engagement</div></div>
+      <div class="tile" style="--rail:var(--s3)"><div class="lab">Brand CPA</div><div class="val">₹46</div><div class="sub">207 terms → 24.8% of conversions</div></div>
+    </div>
+
+    <div class="grid2 a" style="margin-top:14px">
+      <div class="card">
+        <h3>Cost concentration across the tail</h3>
+        <p class="csub">Cumulative share of spend as terms are added, richest first. The curve is near-vertical at the origin: a handful of queries carries the account.</p>
+        <div id="ch-tail"></div>
+        <p class="note">The x-axis steps through named breakpoints, not linear term counts — each tick is labelled with the exact number of terms it represents.</p>
+      </div>
+      <div class="card">
+        <h3>Spend vs. conversions by intent</h3>
+        <p class="csub">Terms bucketed by what the searcher wanted. Buckets overlap; the base is ₹39,36,329 of term-level spend.</p>
+        <div class="legend" id="lg-intent"></div>
+        <div id="ch-intent"></div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="card">
+        <h3>Top 12 search terms by cost</h3>
+        <p class="csub">One brand term sits in this list. It cost ₹1.09 a click and returned 574 conversions; the other eleven averaged ₹1,540 per conversion.</p>
+        <div class="tbl-wrap" id="tb-terms"></div><span class="swipe">Swipe table →</span>
+      </div>
+      <div class="card">
+        <h3>Competitor brand terms</h3>
+        <p class="csub">₹3,62,482 — 9.2% of term-level spend — bought traffic on rivals' names. Two of the largest returned nothing at all.</p>
+        <div class="tbl-wrap" id="tb-comp"></div><span class="swipe">Swipe table →</span>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h4>What the tail is actually made of</h4>
+      <p>1,042 terms have ≥₹300 of spend and zero conversions, totalling <b>₹6,33,931</b>. Inside them sit obvious structural leaks: <b>"1 gram gold jewellery online shopping cash on delivery"</b> (₹3,427), <b>"rectangular stone earrings"</b> at a ₹1,116 CPC on two clicks, <b>"man brooch"</b> at ₹355 a click. These are Shopping feed matches, not keyword decisions — which means the fix is a feed and negative-list job, not a bidding one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 DESTINATION ================= -->
+<section id="destination">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 — Where the traffic lands</div>
+      <h2>93% of spend lands on product pages. The collection pages perform better.</h2>
+      <p>21,295 landing-page rows collapse to 4,188 unique pages. The efficient page type holds 4.2% of the budget.</p>
+    </div>
+
+    <div class="grid2 a">
+      <div class="card">
+        <h3>Spend by landing page type</h3>
+        <p class="csub">Product pages dominate by construction — Shopping sends every click to a PDP. What matters is the comparison below.</p>
+        <div id="ch-lptype"></div>
+      </div>
+      <div class="card">
+        <h3>Click-through rate and cost per click by page type</h3>
+        <p class="csub">Two measures, two panels, one axis each — never stacked on a shared scale.</p>
+        <div class="legend" id="lg-lp2"></div>
+        <div id="ch-lp-ctr"></div>
+        <div id="ch-lp-cpc" style="margin-top:14px"></div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="card">
+        <h3>Collection pages — the efficient tier</h3>
+        <p class="csub">Two collections do almost all of the work. Everything below /earrings/ is effectively unvisited.</p>
+        <div class="tbl-wrap" id="tb-coll"></div><span class="swipe">Swipe table →</span>
+      </div>
+      <div class="card">
+        <h3>Page concentration &amp; structural leaks</h3>
+        <div class="tbl-wrap" id="tb-lpstats"></div><span class="swipe">Swipe table →</span>
+        <p class="note">LP report totals ₹75,49,271 against an account total of ₹62,90,669 — Shopping and PMax log both the advertiser-specified and auto-selected URL for the same click. Use these figures for relative comparison, not absolute spend.</p>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <h4>Three defects worth a developer ticket</h4>
+      <p><b>1.</b> The home page runs at 0.62% CTR — the worst of any destination — and is split across two URL variants (<code>mrjewels.in</code> and <code>mrjewels.in/</code>), fragmenting its data.<br>
+      <b>2.</b> One live final URL contains an unresolved <code>{ignore}</code> ValueTrack parameter and has absorbed <b>₹32,289</b> across 18,561 clicks.<br>
+      <b>3.</b> 189 <code>/en-us/</code> locale variants are serving impressions at a ₹58.55 CPC, and an Angola (<code>country=AO</code>) parameter has taken ₹11,772 at the highest CPC of any geography in the account.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 AUDIENCE ================= -->
+<section id="audience">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 — Audience, timing and place</div>
+      <h2>A 45–64 female audience, on a phone, at 10pm</h2>
+      <p>The demographic and daypart signals are consistent and actionable — and they do not match the creative or the schedule the account is currently running.</p>
+    </div>
+
+    <div class="card">
+      <h3>When the ads show — impressions by day and hour</h3>
+      <p class="csub">168 cells, one sequential gold ramp, light to dark by volume. The evening block from 9pm to midnight is the densest inventory in the week.</p>
+      <div class="scale" id="sc-heat"></div>
+      <div class="hscroll"><div id="ch-heat"></div></div><span class="swipe">Swipe chart →</span>
+      <details class="tv"><summary>Table view — impressions by daypart</summary><div class="tbl-wrap" id="tb-daypart"></div></details>
+    </div>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="card">
+        <h3>Age and gender</h3>
+        <p class="csub">Impressions where demographics are known (25,31,371 — about 4% of total, so directional).</p>
+        <div class="legend" id="lg-demo"></div>
+        <div id="ch-demo"></div>
+      </div>
+      <div class="card">
+        <h3>Device</h3>
+        <p class="csub">Mobile takes 91.7% of spend. Desktop converts at twice the rate on 7.4%. Two measures, two panels — never one shared scale.</p>
+        <div class="legend" id="lg-dev"></div>
+        <div id="ch-dev-spend"></div>
+        <div id="ch-dev-cvr" style="margin-top:14px"></div>
+        <details class="tv"><summary>Table view</summary><div class="tbl-wrap" id="tb-dev"></div></details>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="card">
+        <h3>The showroom</h3>
+        <p class="csub">One location: 100 Feet Road, Indiranagar, Bengaluru 560038. It receives 0.22% of the account's budget.</p>
+        <div id="ch-local"></div>
+        <p class="note">Driving directions cost ₹32.57 each and account for 80% of all local actions — the cheapest high-intent signal anywhere in this account.</p>
+      </div>
+      <div class="card">
+        <h3>Local actions in context</h3>
+        <div class="tbl-wrap" id="tb-local"></div><span class="swipe">Swipe table →</span>
+        <p class="note">Reconciliation gap: the overview credits Local store visits_30june with 314 conversions while the per-store report records 543 total local actions. Confirm which local actions are set as primary before either number is quoted externally.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 08 ACTIONS ================= -->
+<section id="actions">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 — The strategic read</div>
+      <h2>Seven moves, in the order they should happen</h2>
+      <p>Ranked by expected rupee impact against effort. Items 1–3 are recoverable spend already sitting in the account; 4–6 are structural; item 7 is the foundation every other number here rests on — and it is now a P0.</p>
+    </div>
+
+    <div class="act">
+      <div class="act-row">
+        <div class="no">1</div>
+        <div>
+          <h4>Build the Search layer to 8–10% of budget<span class="badge p0">P0</span></h4>
+          <p>Search holds 1.0% of spend at a ₹73 CPA and 3.21% conversion rate, and Search impression share sits below Google's 10% reporting floor — meaning there is essentially unclaimed inventory on every non-brand query the Shopping feed is already matching. Build exact/phrase ad groups from the 2,692 converting terms, starting with polki, kundan, jadau, hasli and men's brooch.</p>
+        </div>
+        <div class="impact"><div class="l">Expected</div><div class="v">₹4–6 L</div><div class="h">reallocated at 3–8× better CPA</div></div>
+      </div>
+
+      <div class="act-row">
+        <div class="no">2</div>
+        <div>
+          <h4>Deploy the 1,042-term negative list<span class="badge p0">P0</span></h4>
+          <p>Every term with ≥₹300 spend and zero conversions, ₹6,33,931 in total. Layer it as a shared negative list across Shopping and PMax, with a second pass for the competitor names that returned nothing — mia by tanishq, anumerton, house of parati, candere, apala.</p>
+        </div>
+        <div class="impact"><div class="l">Recoverable</div><div class="v">₹6.34 L</div><div class="h">16.1% of term-level spend</div></div>
+      </div>
+
+      <div class="act-row">
+        <div class="no">3</div>
+        <div>
+          <h4>Fix the three landing-page defects<span class="badge p0">P0</span></h4>
+          <p>Resolve the <code>{ignore}</code> ValueTrack parameter leaking into a live final URL, canonicalise the two home-page variants, and exclude the <code>/en-us/</code> and non-IN <code>country=</code> feed variants. This is a feed and tracking-template job, not a bidding one.</p>
+        </div>
+        <div class="impact"><div class="l">At stake</div><div class="v">₹47,175</div><div class="h">plus clean attribution going forward</div></div>
+      </div>
+
+      <div class="act-row">
+        <div class="no">4</div>
+        <div>
+          <h4>Scale PMax against the two proven asset groups<span class="badge p1">P1</span></h4>
+          <p>Catch All and Asset Group - Open inside Sales_PMax_CatchAll produced ₹1.19 Cr of the account's ₹1.24 Cr recorded revenue on ₹3.78 L. Retire the four zero-creative feed-only groups, port the winning asset set into them, and increase budget against the structure that is already working.</p>
+        </div>
+        <div class="impact"><div class="l">Proven</div><div class="v">24.3×</div><div class="h">ROAS on 8.1% of budget</div></div>
+      </div>
+
+      <div class="act-row">
+        <div class="no">5</div>
+        <div>
+          <h4>Route more spend to collection pages<span class="badge p1">P1</span></h4>
+          <p>/collections/studs and /collections/necklaces run 2.0–2.24% CTR at ₹3.57–3.71 CPC against 1.30% and ₹6.53 for product pages. Build Search and PMax destinations against category pages rather than single SKUs, and expand the collection set for polki, kundan, hasli and men's brooch — all of which have proven query volume and no dedicated landing page.</p>
+        </div>
+        <div class="impact"><div class="l">Efficiency</div><div class="v">−45%</div><div class="h">CPC vs product pages</div></div>
+      </div>
+
+      <div class="act-row">
+        <div class="no">6</div>
+        <div>
+          <h4>Fund the showroom properly<span class="badge p1">P1</span></h4>
+          <p>The Indiranagar store takes 0.22% of the budget and returns driving directions at ₹32.57 in a category where the purchase closes in person. Scale the local campaigns against a 45–64 female audience, weighted to the 9pm–midnight and 2–6pm blocks, and fix the conversion-action mapping so store actions reconcile.</p>
+        </div>
+        <div class="impact"><div class="l">Cost per direction</div><div class="v">₹32.57</div><div class="h">vs ₹896 blended CPA</div></div>
+      </div>
+
+      <div class="act-row">
+        <div class="no">7</div>
+        <div>
+          <h4>Repair the conversion goals before anything else<span class="badge p0">P0</span></h4>
+          <p>Demote Submit lead form from primary on all 13 e-commerce campaigns so Smart Bidding chases purchases, not form fills. Add Purchase to the 3 campaigns missing it. Re-tag Add to cart and Begin checkout — both Misconfigured, both with zero primary actions — so the mid-funnel signal exists for remarketing and value rules. Then set the customer acquisition and retention values, which currently read Not set with 0 segments.</p>
+        </div>
+        <div class="impact"><div class="l">Mis-optimised</div><div class="v">13 of 30</div><div class="h">campaigns bidding to lead forms</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fl">
+      <span><b>Account</b> 530-183-4495 · MRJewels</span>
+      <span><b>Window</b> All time (9 Jul 2024 – 17 Aug 2026)</span>
+      <span><b>Currency</b> INR</span>
+      <span><b>Prepared</b> 17 Aug 2026</span>
+    </div>
+    <div>Sources: Google Ads overview cards export · Search terms report (All time, 15,77,944 rows) · Landing page report (All time) · Per store report · Asset groups report · Ad report · Monthly time series · Auction insights · Conversions summary (goals). Search-term-level figures cover ₹39,36,329 of ₹62,89,776 account spend; the remainder sits in Google's aggregated "other search terms" bucket and in Demand Gen, which reports no query data. Landing page cost double-counts advertiser-specified and auto-selected URLs and is used for relative comparison only. Revenue of ₹2.82 crore is read from the conversions summary, which displays to three significant figures — derived ROAS and AOV carry a corresponding rounding tolerance.</div>
+  </div>
+</footer>
+
+<script>
+/* ================== SHARED ================== */
+const C = { s1:'#af9128', s2:'#2f8dd1', s3:'#339c69', s4:'#ec3747', s5:'#9c5eee', s6:'#03999d',
+            ink:'#f4efe4', ink2:'#a8a191', ink3:'#736d60', grid:'#241f18', surf:'#15130f',
+            good:'#0ca30c', warn:'#fab219', crit:'#d03b3b' };
+const tip = document.getElementById('tip');
+const fmtI = n => { // Indian digit grouping
+  const s = Math.round(n).toString();
+  if (s.length <= 3) return s;
+  const last3 = s.slice(-3); let rest = s.slice(0, -3); const out = [];
+  while (rest.length > 2) { out.unshift(rest.slice(-2)); rest = rest.slice(0, -2); }
+  if (rest) out.unshift(rest);
+  return out.join(',') + ',' + last3;
+};
+const money = n => '₹' + fmtI(n);
+const compact = n => n >= 1e7 ? (n/1e7).toFixed(2)+' Cr' : n >= 1e5 ? (n/1e5).toFixed(2)+' L' : fmtI(n);
+const pct = n => n.toFixed(n < 10 ? 2 : 1) + '%';
+const el = (t, a = {}, kids = []) => {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', t);
+  for (const k in a) e.setAttribute(k, a[k]);
+  kids.forEach(k => e.appendChild(k));
+  return e;
+};
+function showTip(html, ev){
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const x = ev.clientX, y = ev.clientY;
+  tip.style.left = Math.min(Math.max(x, 140), window.innerWidth - 140) + 'px';
+  tip.style.top = Math.max(y - 8, 70) + 'px';
+}
+const hideTip = () => tip.style.opacity = 0;
+function bindTip(node, html){
+  node.addEventListener('mousemove', e => showTip(html, e));
+  node.addEventListener('mouseleave', hideTip);
+  node.addEventListener('touchstart', e => { const t = e.touches[0]; showTip(html, {clientX:t.clientX, clientY:t.clientY}); }, {passive:true});
+  node.setAttribute('tabindex','0');
+  node.addEventListener('focus', e => { const r = node.getBoundingClientRect(); showTip(html, {clientX:r.left + r.width/2, clientY:r.top}); });
+  node.addEventListener('blur', hideTip);
+}
+function legend(id, items){
+  document.getElementById(id).innerHTML = items.map(i =>
+    `<span class="sw"><i style="background:${i.c}"></i>${i.l}</span>`).join('');
+}
+function table(id, cols, rows, totalRow){
+  const th = cols.map(c => `<th class="${c.n?'n':''}">${c.t}</th>`).join('');
+  const tb = rows.map(r => '<tr>' + r.map((v,i) =>
+    `<td class="${cols[i].n?'n':''} ${i===0?'name':''}">${v}</td>`).join('') + '</tr>').join('');
+  const tr = totalRow ? '<tr class="tot">' + totalRow.map((v,i) =>
+    `<td class="${cols[i].n?'n':''}">${v}</td>`).join('') + '</tr>' : '';
+  document.getElementById(id).innerHTML = `<table><thead><tr>${th}</tr></thead><tbody>${tb}${tr}</tbody></table>`;
+}
+
+/* responsive: shrink the viewBox on small screens so type scales up, never down */
+const MOB = window.matchMedia('(max-width:700px)').matches;
+const SC = MOB ? 0.56 : 1;   /* viewBox width multiplier */
+
+/* ================== HORIZONTAL BARS (1 or 2 series) ================== */
+function hbars(id, data, opt = {}){
+  const W = Math.round(640 * SC);
+  const labW = Math.round((opt.labW ?? 132) * (MOB ? 0.78 : 1)),
+        rowH = (opt.rowH ?? (opt.series ? 40 : 30)) * (MOB ? 1.5 : 1);
+  const H = data.length * rowH + 26;
+  const plotW = W - labW - Math.round((opt.valW ?? 66) * (MOB ? .82 : 1));
+  const max = opt.max ?? Math.max(...data.flatMap(d => opt.series ? [d.a, d.b] : [d.v]));
+  const svg = el('svg', {viewBox:`0 0 ${W} ${H}`, role:'img', 'aria-label':opt.aria || ''});
+  data.forEach((d, i) => {
+    const y = i * rowH + 4;
+    const t = el('text', {x:0, y:y + (opt.series ? 15 : rowH/2 + 4), class:'lab-in'});
+    const maxCh = Math.max(6, Math.floor((labW - 8)/6.15));
+    t.textContent = d.l.length > maxCh ? d.l.slice(0, maxCh - 1).trimEnd() + '…' : d.l;
+    svg.appendChild(t);
+    if (opt.series){
+      const bh = 9;
+      [['a',0],['b',1]].forEach(([k, j]) => {
+        const w = Math.max(1.5, (d[k]/max) * plotW);
+        const yy = y + 6 + j * (bh + 4);
+        svg.appendChild(el('rect', {x:labW, y:yy, width:w, height:bh, rx:4, fill:j ? C.s3 : C.s1}));
+        const vl = el('text', {x:labW + w + 7, y:yy + bh - 0.5, class:'lab-mut'});
+        vl.textContent = (j ? opt.fb : opt.fa)(d[k]); svg.appendChild(vl);
+      });
+    } else {
+      const w = Math.max(2, (d.v/max) * plotW), bh = 13;
+      svg.appendChild(el('rect', {x:labW, y:y + rowH/2 - bh/2, width:w, height:bh, rx:4,
+        fill:d.c || opt.color || C.s1, opacity:d.dim ? .34 : 1}));
+      const vl = el('text', {x:labW + w + 8, y:y + rowH/2 + 4.5, class:d.hi ? 'val-lab' : 'lab-mut'});
+      vl.textContent = opt.f(d.v); svg.appendChild(vl);
+    }
+    const hit = el('rect', {x:0, y:y, width:W, height:rowH - 2, class:'hit'});
+    bindTip(hit, d.tip); svg.appendChild(hit);
+  });
+  document.getElementById(id).appendChild(svg);
+}
+
+/* ================== VERTICAL COLUMNS ================== */
+function columns(id, data, opt = {}){
+  const W = MOB ? 470 : 940, H = (opt.h ?? 210) * (MOB ? .82 : 1), padL = MOB ? 40 : 46, padB = 34, padT = 10;
+  const plotW = W - padL - 10, plotH = H - padB - padT;
+  const max = opt.max ?? Math.max(...data.map(d => d.v)) * 1.06;
+  const bw = plotW / data.length;
+  const svg = el('svg', {viewBox:`0 0 ${W} ${H}`, role:'img', 'aria-label':opt.aria || ''});
+  (opt.ticks ?? 4);
+  for (let i = 0; i <= 4; i++){
+    const y = padT + plotH - (i/4) * plotH;
+    svg.appendChild(el('line', {x1:padL, x2:W - 10, y1:y, y2:y, class:'grid-line', opacity:i?.6:1}));
+    const t = el('text', {x:padL - 8, y:y + 3.5, class:'tick', 'text-anchor':'end'});
+    t.textContent = opt.ft(max * i/4); svg.appendChild(t);
+  }
+  data.forEach((d, i) => {
+    const h = Math.max(1.5, (d.v/max) * plotH), x = padL + i * bw;
+    svg.appendChild(el('rect', {x:x + 2, y:padT + plotH - h, width:Math.max(3, bw - 4), height:h, rx:3,
+      fill:d.c || opt.color || C.s1, opacity:d.hi ? 1 : (opt.color ? .92 : .92)}));
+    if (d.hi){
+      const vl = el('text', {x:x + bw/2, y:padT + plotH - h - 7, class:'val-lab', 'text-anchor':'middle'});
+      vl.textContent = opt.fv(d.v); svg.appendChild(vl);
+    }
+    if (i % (opt.every ?? 1) === 0){
+      const t = el('text', {x:x + bw/2, y:H - padB + 16, class:'tick', 'text-anchor':'middle'});
+      t.textContent = d.l; svg.appendChild(t);
+      if (d.l2){ const t2 = el('text', {x:x + bw/2, y:H - padB + 28, class:'tick', 'text-anchor':'middle', opacity:.65}); t2.textContent = d.l2; svg.appendChild(t2); }
+    }
+    const hit = el('rect', {x:x, y:padT, width:bw, height:plotH, class:'hit'});
+    bindTip(hit, d.tip); svg.appendChild(hit);
+  });
+  svg.appendChild(el('line', {x1:padL, x2:W - 10, y1:padT + plotH, y2:padT + plotH, class:'axis-line'}));
+  document.getElementById(id).appendChild(svg);
+}
+
+/* ================== LINE ================== */
+function lineChart(id, data, opt = {}){
+  const W = Math.round(640 * SC), H = (opt.h ?? 210) * (MOB ? .78 : 1), padL = MOB ? 42 : 50, padB = 32, padT = 12;
+  const plotW = W - padL - 14, plotH = H - padB - padT;
+  const max = opt.max ?? Math.max(...data.map(d => d.v)) * 1.08;
+  const min = opt.min ?? 0;
+  const X = i => padL + (data.length === 1 ? plotW/2 : (i/(data.length-1)) * plotW);
+  const Y = v => padT + plotH - ((v - min)/(max - min)) * plotH;
+  const svg = el('svg', {viewBox:`0 0 ${W} ${H}`, role:'img', 'aria-label':opt.aria || ''});
+  for (let i = 0; i <= 4; i++){
+    const y = padT + plotH - (i/4) * plotH;
+    svg.appendChild(el('line', {x1:padL, x2:W - 14, y1:y, y2:y, class:'grid-line', opacity:i?.6:1}));
+    const t = el('text', {x:padL - 8, y:y + 3.5, class:'tick', 'text-anchor':'end'});
+    t.textContent = opt.ft(min + (max-min) * i/4); svg.appendChild(t);
+  }
+  const pts = data.map((d, i) => [X(i), Y(d.v)]);
+  if (opt.area){
+    svg.appendChild(el('path', {d:`M${pts[0][0]},${padT+plotH}` + pts.map(p=>`L${p[0]},${p[1]}`).join('') + `L${pts.at(-1)[0]},${padT+plotH}Z`,
+      fill:opt.color || C.s1, opacity:.10}));
+  }
+  svg.appendChild(el('path', {d:'M' + pts.map(p => p.join(',')).join('L'), fill:'none',
+    stroke:opt.color || C.s1, 'stroke-width':2, 'stroke-linejoin':'round', 'stroke-linecap':'round'}));
+  data.forEach((d, i) => {
+    if (d.hi){
+      svg.appendChild(el('circle', {cx:X(i), cy:Y(d.v), r:5, fill:opt.color || C.s1, stroke:C.surf, 'stroke-width':2}));
+      const vl = el('text', {x:X(i), y:Y(d.v) - 12, class:'val-lab', 'text-anchor':i > data.length - 3 ? 'end' : 'middle'});
+      vl.textContent = opt.fv(d.v); svg.appendChild(vl);
+    }
+    if (i % (opt.every ?? 1) === 0){
+      const t = el('text', {x:X(i), y:H - padB + 16, class:'tick', 'text-anchor':'middle'});
+      t.textContent = d.l; svg.appendChild(t);
+    }
+    const hit = el('rect', {x:X(i) - plotW/data.length/2, y:padT, width:plotW/data.length, height:plotH, class:'hit'});
+    bindTip(hit, d.tip); svg.appendChild(hit);
+  });
+  svg.appendChild(el('line', {x1:padL, x2:W - 14, y1:padT + plotH, y2:padT + plotH, class:'axis-line'}));
+  document.getElementById(id).appendChild(svg);
+}
+
+/* ================== DATA ================== */
+const TYPES = [
+  {l:'Shopping',        cost:5087326, sp:80.9, conv:4441.01, cv:63.3, cpa:1145.53, clicks:711257, impr:55557629, ctr:1.28, cpc:7.15, cvr:0.62},
+  {l:'Demand Gen',      cost:630049,  sp:10.0, conv:396.64,  cv:5.6,  cpa:1588.46, clicks:244205, impr:6581707,  ctr:3.71, cpc:2.58, cvr:0.05},
+  {l:'Performance Max', cost:509053,  sp:8.1,  conv:1319.66, cv:18.8, cpa:385.75,  clicks:97316,  impr:4628175,  ctr:2.10, cpc:5.23, cvr:1.04},
+  {l:'Search',          cost:63348,   sp:1.0,  conv:862.49,  cv:12.3, cpa:73.45,   clicks:26902,  impr:542690,   ctr:4.96, cpc:2.36, cvr:3.21}
+];
+const MONTHS = [
+  ['Aug 24',246,3496,0],['Nov 24',456905,22466,4],['Feb 25',197601,29264,7],['Apr 25',65063,7748,0],
+  ['May 25',203008,16914,4],['Jun 25',391383,30731,39.4],['Jul 25',789280,71099,77.33],['Aug 25',1445377,136413,151.89],
+  ['Sep 25',2019265,191420,203.36],['Oct 25',3566430,451778,391],['Nov 25',5436236,687695,497.01],['Dec 25',4380032,425349,252.35],
+  ['Jan 26',5942447,516535,471.15],['Feb 26',9718166,708407,475.13],['Mar 26',3802409,344641,342.25],['Apr 26',6505721,583086,403.93],
+  ['May 26',3693752,319347,273.98],['Jun 26',4504729,457502,318.64],['Jul 26',3707987,369010,436.54],['Aug 26',5872039,408874,1351.16]
+];
+const AG = [
+  ['Catch All','Sales_PMax_CatchAll','Average',326335,528.47,6123125,18.76],
+  ['Asset Group - Open','Sales_PMax_CatchAll','Average',51383,383.24,5816808,113.20],
+  ['Catch All','CatchAll_Feb_2025','Average',42339,26.10,124567,2.94],
+  ['9 July Campaign','9 July Campaign','Excellent',24185,23.56,119844,4.96],
+  ['Feed','Sales_PMax_Hashmukh','Poor',14074,0,0,0],
+  ['Theme+ Abond Cart+ Pastbuyer','PMAX 30 APR','Average',13943,18.72,84395,6.05],
+  ['Asset Group 1','Pmax_Roas_Feed_5Aug','Poor',10740,9.00,39023,3.63],
+  ['Asset Group Open','PMAX 30 APR','Average',9491,16.56,53885,5.68],
+  ['Asset Group 1','Local store visits_30june','Poor',9383,314.00,314,0.03],
+  ['Store & Showroom 01','PMax Store Bangalore','Excellent',4960,0,0,0],
+  ['All Products','Pmax_19July','Average',1175,0,0,0],
+  ['Clearance Sale 60%OFF','PMAX 30 APR','Average',854,0.01,27,0.03],
+  ['Product Based','Sales_PMAX_OutsideIndia','Poor',398,0,0,0],
+  ['Catch All','Sales_PMax_Hashmukh','Average',10,0,0,0],
+  ['Catch All','Sales_PMAX_OutsideIndia','Good',0,0,0,0],
+  ['Performance Max-2','Performance Max-2','Poor',0,0,0,0]
+];
+const INTENT = [
+  ['Polki / Kundan / Jadau',465970,11.8,454.8,10.2,1025],
+  ['Competitor brands',362482,9.2,298.2,6.7,1215],
+  ['Diamond / moissanite',312570,7.9,309.4,6.9,1010],
+  ["Men's / brooch",283774,7.2,350.8,7.9,809],
+  ['Gold intent',261622,6.6,239.2,5.4,1094],
+  ['Silver',244310,6.2,190.4,4.3,1283],
+  ['Cheap / imitation',106832,2.7,100.5,2.3,1062],
+  ['Bridal / wedding',63756,1.6,46.9,1.1,1361],
+  ['Brand (MR Jewels)',50790,1.3,1106.0,24.8,46],
+  ['Info / near-me',28223,0.7,104.7,2.3,270]
+];
+const TERMS = [
+  ['brooch for men',28291,2220,245221,35.22,803],['joules by radhika',24843,1308,144330,31.87,780],
+  ['polki jewellery',21717,3531,331204,12.49,1739],['kundan jewellery',15486,2059,182338,4.60,3367],
+  ['polki bangles',14581,1057,84789,13.41,1087],['mr jewels',14447,13196,49873,573.60,25],
+  ['jewellery',13456,1234,154531,8.75,1538],['swarovski',12475,1499,175390,6.16,2025],
+  ['artificial jewellery',12368,1112,92215,7.06,1752],['moissanite jewellery',11871,1691,140670,6.50,1826],
+  ['sabyasachi jewellery',11777,1629,114940,11.72,1005],['brooches for men',9869,609,59573,11.22,880]
+];
+const COMP = [
+  ['joules by radhika',24843,1308,31.87],['swarovski',12475,1499,6.16],['sabyasachi jewellery',11777,1629,11.72],
+  ['bling bag',7348,433,1.24],['anu merton',6909,448,3.03],['bluestone jewellery',6758,449,2.00],
+  ['illuminate jewellery',5649,373,1.00],['odara jewellery',5330,151,0.48],['tanishq',5072,727,3.01],
+  ['caratlane',4197,512,2.00],['mia by tanishq',3811,613,0.00],['anumerton',3472,183,0.00],['kalyan jewellers',3053,503,1.01]
+];
+const LPTYPE = [
+  ['Product pages',7032640,92.9,1077334,83111778,1.30,6.53,3830],
+  ['Collection pages',320262,4.2,79567,5881713,1.35,4.03,149],
+  ['Home page',182281,2.4,28971,4680987,0.62,6.29,4],
+  ['{ignore} broken URL',32289,0.4,18561,266144,6.97,1.74,1],
+  ['/en-us/ locale',176,0.0,3,772,0.39,58.55,189]
+];
+const COLL = [
+  ['studs',128817,36046,1608469,2.24,3.57],['necklaces',117140,31533,1574993,2.00,3.71],
+  ['earrings',29286,7325,856953,0.85,4.00],['sabyasachi-inspired',6186,283,91211,0.31,21.86],
+  ['kundan-jewellery',4556,472,356437,0.13,9.65],['choker-necklace-set',3245,354,97856,0.36,9.17],
+  ['ring',2876,395,116143,0.34,7.28],['ruby-collections',2655,270,109706,0.25,9.83],
+  ['bracelets',2074,135,110436,0.12,15.36]
+];
+const DEV = [
+  ['Mobile phones',5298746,91.7,912884,6352.82,5.80,0.70,834.08],
+  ['Computers',426146,7.4,29910,425.12,14.25,1.42,1002.41],
+  ['Tablets',52968,0.9,5160,36.72,10.27,0.71,1442.49]
+];
+const DEMO = [
+  ['65+',160176,162957],['55-64',227336,282477],['45-54',264118,358779],
+  ['35-44',257623,305094],['25-34',183652,207461],['18-24',56531,63518]
+];
+const HEAT = [[358954,204934,113226,69748,64859,69699,79561,126318,199783,335109,416498,514416,512495,519363,536759,557795,463848,464245,435858,432371,478633,561683,632908,481136],[302892,173341,95378,60114,59538,65902,82034,129317,235495,290283,364102,431390,461119,460559,448768,488890,453939,426003,415014,390663,417545,479396,548760,541526],[302893,170776,89882,62758,64406,80164,88709,165749,238007,285589,392711,462879,531721,603554,586012,547846,525879,514352,483683,483699,503577,575075,674769,617717],[391804,217340,123043,84081,83695,92834,105036,166325,224794,310800,391243,475082,561655,573837,594972,596885,586704,566777,536037,501193,465852,501214,567516,447662],[309521,172669,96771,63550,65526,65763,91593,144596,230351,337782,401905,480882,532033,538774,573880,589122,564933,541271,536651,501048,479676,521633,582543,552703],[338894,191401,104441,71984,76198,81651,101949,157747,237029,291070,387336,457683,488218,466091,508145,522372,525691,496161,468491,497527,549935,555090,624992,556908],[342508,191372,106037,73897,73002,78593,93640,149116,230186,322268,392300,463572,512943,505056,502857,557552,542937,536016,517340,517379,512836,558454,620286,578113]];
+const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const TAIL = [[294,25],[2278,50],[12301,75],[35239,90],[120000,97],[860452,100]];
+
+/* ================== RENDER ================== */
+// 02 mix
+legend('lg-mix', [{c:C.s1,l:'Share of spend'},{c:C.s3,l:'Share of conversions'}]);
+hbars('ch-mix', TYPES.map(t => ({
+  l:t.l, a:t.sp, b:t.cv,
+  tip:`<b>${t.l}</b><div class="r"><span><i style="background:${C.s1}"></i>Spend</span><span>${money(t.cost)} · ${t.sp}%</span></div>
+       <div class="r"><span><i style="background:${C.s3}"></i>Conversions</span><span>${fmtI(t.conv)} · ${t.cv}%</span></div>
+       <div class="r"><span>CPA</span><span>₹${fmtI(t.cpa)}</span></div>
+       <div class="r"><span>Conv. rate</span><span>${t.cvr}%</span></div>`
+})), {series:true, max:85, fa:v=>v+'%', fb:v=>v+'%', labW:124, aria:'Share of spend versus share of conversions by campaign type'});
+
+hbars('ch-cpa', TYPES.map(t => ({
+  l:t.l, v:t.cpa, c:t.l === 'Search' ? C.s3 : C.s1, dim:t.l !== 'Search' && t.l !== 'Shopping', hi:t.l === 'Search' || t.l === 'Shopping',
+  tip:`<b>${t.l}</b><div class="r"><span>Cost / conv.</span><span>₹${fmtI(t.cpa)}</span></div>
+       <div class="r"><span>Spend</span><span>${money(t.cost)}</span></div>
+       <div class="r"><span>Conversions</span><span>${fmtI(t.conv)}</span></div>`
+})), {f:v => '₹' + fmtI(v), labW:124, rowH:34, aria:'Cost per conversion by campaign type'});
+
+table('tb-mix',
+  [{t:'Campaign type'},{t:'Cost',n:1},{t:'% spend',n:1},{t:'Conv.',n:1},{t:'% conv.',n:1},{t:'CPA',n:1},{t:'CTR',n:1},{t:'CPC',n:1},{t:'Conv. rate',n:1}],
+  TYPES.map(t => [`<span class="dot" style="background:${C.s1}"></span>${t.l}`, money(t.cost), t.sp+'%', fmtI(t.conv), t.cv+'%', '₹'+fmtI(t.cpa), t.ctr+'%', '₹'+t.cpc, t.cvr+'%']),
+  ['Account','₹62,89,776','100%','7,020','100%','₹896','1.60%','₹5.83','0.41%']);
+
+// 03 arc
+columns('ch-m-cost', MONTHS.map(m => ({
+  l:m[0].split(' ')[0], l2:m[0].split(' ')[1], v:m[2], hi:m[0] === 'Aug 26' || m[0] === 'Feb 26',
+  tip:`<b>${m[0]}</b><div class="r"><span>Spend</span><span>${money(m[2])}</span></div>
+       <div class="r"><span>Conversions</span><span>${m[3]}</span></div>
+       <div class="r"><span>CPA</span><span>${m[3] ? '₹'+fmtI(m[2]/m[3]) : '—'}</span></div>
+       <div class="r"><span>Impressions</span><span>${fmtI(m[1])}</span></div>`
+})), {ft:v => '₹' + (v/1e5).toFixed(1) + 'L', fv:v => '₹' + compact(v), h:230, aria:'Monthly spend'});
+
+columns('ch-m-conv', MONTHS.map(m => ({
+  l:m[0].split(' ')[0], l2:m[0].split(' ')[1], v:m[3], c:C.s3, hi:m[0] === 'Aug 26',
+  tip:`<b>${m[0]}</b><div class="r"><span>Conversions</span><span>${m[3]}</span></div>
+       <div class="r"><span>Spend</span><span>${money(m[2])}</span></div>`
+})), {ft:v => fmtI(v), fv:v => fmtI(v), h:200, every:2, aria:'Monthly conversions'});
+
+const cpaM = MONTHS.filter(m => m[3] > 0);
+lineChart('ch-m-cpa', cpaM.map(m => ({
+  l:m[0].split(' ')[0], v:m[2]/m[3], hi:m[0] === 'Aug 26' || m[0] === 'Dec 25',
+  tip:`<b>${m[0]}</b><div class="r"><span>CPA</span><span>₹${fmtI(m[2]/m[3])}</span></div>
+       <div class="r"><span>Spend</span><span>${money(m[2])}</span></div>
+       <div class="r"><span>Conversions</span><span>${m[3]}</span></div>`
+})), {ft:v => '₹' + fmtI(v), fv:v => '₹' + fmtI(v), color:C.s2, area:true, h:200, every:2, max:6000, aria:'Monthly cost per conversion'});
+
+table('tb-months',
+  [{t:'Month'},{t:'Impressions',n:1},{t:'Cost',n:1},{t:'Conversions',n:1},{t:'CPA',n:1}],
+  MONTHS.map(m => [m[0], fmtI(m[1]), money(m[2]), m[3], m[3] ? '₹'+fmtI(m[2]/m[3]) : '—']));
+
+// 04 revenue
+const agRev = AG.filter(a => a[6] > 0).sort((a,b) => b[6]-a[6]);
+hbars('ch-roas', agRev.map(a => ({
+  l:a[0], v:a[6],
+  c:a[6] > 15 ? C.s3 : C.s1, hi:a[6] > 15,
+  tip:`<b>${a[0]}</b><div class="r"><span>Campaign</span><span>${a[1]}</span></div>
+       <div class="r"><span>Cost</span><span>${money(a[3])}</span></div>
+       <div class="r"><span>Conv. value</span><span>${money(a[5])}</span></div>
+       <div class="r"><span>ROAS</span><span>${a[6]}×</span></div>
+       <div class="r"><span>Ad Strength</span><span>${a[2]}</span></div>`
+})), {f:v => v.toFixed(v<10?2:1) + '×', labW:152, rowH:32, aria:'Return on ad spend by asset group'});
+
+const STR = [['Average',8,445531,973.10,12202807,27.39],['Poor',5,34596,323.00,39337,1.14],['Excellent',2,29146,23.56,119844,4.11]];
+legend('lg-str', [{c:C.s1,l:'Share of PMax spend'},{c:C.s3,l:'Share of PMax revenue'}]);
+hbars('ch-strength', STR.map(s => ({
+  l:s[0], a:s[2]/509273*100, b:s[4]/12361988*100,
+  tip:`<b>Ad Strength: ${s[0]}</b><div class="r"><span>Asset groups</span><span>${s[1]}</span></div>
+       <div class="r"><span>Cost</span><span>${money(s[2])}</span></div>
+       <div class="r"><span>Conv. value</span><span>${money(s[4])}</span></div>
+       <div class="r"><span>ROAS</span><span>${s[5]}×</span></div>`
+})), {series:true, max:100, fa:v=>v.toFixed(1)+'%', fb:v=>v.toFixed(1)+'%', labW:82, aria:'Ad strength versus share of spend and revenue'});
+
+table('tb-ag',
+  [{t:'Asset group'},{t:'Campaign'},{t:'Strength'},{t:'Cost',n:1},{t:'Conv.',n:1},{t:'Conv. value',n:1},{t:'ROAS',n:1}],
+  AG.map(a => [a[0], a[1], a[2], money(a[3]), a[4], money(a[5]), a[6] ? a[6]+'×' : '—']),
+  ['Total (PMax)','16 groups','—','₹5,09,273','1,319.66','₹1,23,61,988','24.27×']);
+
+// 04b — ROAS split (PMax vs rest)
+const SPLIT = [
+  ['Performance Max', 509273, 12361988, 24.27, 8.1, 43.8],
+  ['All other channels', 5780503, 15838012, 2.74, 91.9, 56.2]
+];
+hbars('ch-roas-split', SPLIT.map(x => ({
+  l:x[0], v:x[3], c:x[3] > 10 ? C.s3 : C.s1, hi:true,
+  tip:`<b>${x[0]}</b><div class="r"><span>Spend</span><span>${money(x[1])} · ${x[4]}%</span></div>
+       <div class="r"><span>Revenue</span><span>${money(x[2])} · ${x[5]}%</span></div>
+       <div class="r"><span>ROAS</span><span>${x[3]}×</span></div>`
+})), {f:v => v.toFixed(2)+'×', labW:150, rowH:38, aria:'Return on ad spend, Performance Max versus all other channels'});
+
+table('tb-roas-split',
+  [{t:'Channel'},{t:'Spend',n:1},{t:'% spend',n:1},{t:'Revenue',n:1},{t:'% revenue',n:1},{t:'ROAS',n:1}],
+  SPLIT.map(x => [x[0], money(x[1]), x[4]+'%', money(x[2]), x[5]+'%', x[3]+'×']),
+  ['Account','₹62,89,776','100%','₹2,82,00,000','100%','4.48×']);
+
+// 05 — conversion tracking
+const FUNNEL = [
+  ['Page views',    22809, 'ok',   'Group 1 · micro-conversion'],
+  ['Purchases',      5028, 'ok',   'Group 3 · ₹2.82 Cr value'],
+  ['Begin checkout',  321, 'bad',  'Group 2 · Misconfigured'],
+  ['Store visits',     54, 'ok',   'Group 2 · Active'],
+  ['Add to cart',      33, 'bad',  'Group 2 · Misconfigured']
+];
+legend('lg-funnel', [{c:C.s1,l:'Tracking active'},{c:C.crit,l:'⚠ Misconfigured'}]);
+hbars('ch-funnel', FUNNEL.map(f => ({
+  l:f[0], v:f[1], c:f[2] === 'bad' ? C.crit : C.s1, hi:f[0] === 'Purchases' || f[2] === 'bad',
+  tip:`<b>${f[0]}</b><div class="r"><span>Results</span><span>${fmtI(f[1])}</span></div>
+       <div class="r"><span>Status</span><span>${f[3]}</span></div>`
+})), {f:v => fmtI(v), labW:132, rowH:34, aria:'Sales goal funnel results, all time'});
+
+table('tb-goals',
+  [{t:'Goal'},{t:'Campaigns',n:1},{t:'Primary',n:1},{t:'Status'}],
+  [['Purchase','27 of 30','1','<span style="color:'+C.warn+';font-weight:600">⚠ Attention</span>'],
+   ['Add to cart','15 of 30','<span style="color:'+C.crit+';font-weight:600">0</span>','<span style="color:'+C.crit+';font-weight:600">⊘ Misconfigured</span>'],
+   ['Begin checkout','1 of 30','<span style="color:'+C.crit+';font-weight:600">0</span>','<span style="color:'+C.crit+';font-weight:600">⊘ Misconfigured</span>'],
+   ['Store visit','1 of 30','1','<span style="color:'+C.good+';font-weight:600">✓ Active</span>'],
+   ['Submit lead form','13 of 30','1','<span style="color:'+C.good+';font-weight:600">✓ Active</span>']]);
+
+// 06 demand
+lineChart('ch-tail', TAIL.map((t,i) => ({
+  l:compact(t[0]), v:t[1], hi:i===1 || i===3,
+  tip:`<b>Top ${fmtI(t[0])} terms</b><div class="r"><span>Share of terms</span><span>${(t[0]/860452*100).toFixed(2)}%</span></div>
+       <div class="r"><span>Share of cost</span><span>${t[1]}%</span></div>`
+})), {ft:v => v.toFixed(0)+'%', fv:v => v+'%', color:C.s1, area:true, max:100, h:220, aria:'Cumulative share of spend by number of search terms'});
+
+legend('lg-intent', [{c:C.s1,l:'Share of term-level spend'},{c:C.s3,l:'Share of conversions'}]);
+hbars('ch-intent', INTENT.map(i => ({
+  l:i[0], a:i[2], b:i[4],
+  tip:`<b>${i[0]}</b><div class="r"><span>Spend</span><span>${money(i[1])} · ${i[2]}%</span></div>
+       <div class="r"><span>Conversions</span><span>${i[3]} · ${i[4]}%</span></div>
+       <div class="r"><span>CPA</span><span>₹${fmtI(i[5])}</span></div>`
+})), {series:true, max:26, fa:v=>v+'%', fb:v=>v+'%', labW:150, rowH:38, aria:'Spend and conversion share by search intent bucket'});
+
+table('tb-terms',
+  [{t:'Search term'},{t:'Cost',n:1},{t:'Clicks',n:1},{t:'Conv.',n:1},{t:'CPA',n:1}],
+  TERMS.map(t => [t[0] === 'mr jewels' ? `<span class="dot" style="background:${C.s3}"></span>${t[0]}` : t[0],
+    money(t[1]), fmtI(t[2]), t[4], '₹'+fmtI(t[5])]));
+
+table('tb-comp',
+  [{t:'Competitor term'},{t:'Cost',n:1},{t:'Clicks',n:1},{t:'Conv.',n:1}],
+  COMP.map(c => [c[0], money(c[1]), fmtI(c[2]), c[3] === 0 ? `<span style="color:${C.crit};font-weight:600">0.00</span>` : c[3]]),
+  ['Total (all competitor terms)','₹3,62,482','47,168','298.2']);
+
+// 06 destination
+hbars('ch-lptype', LPTYPE.map(l => ({
+  l:l[0], v:l[2], c:l[0].startsWith('Collection') ? C.s3 : C.s1, hi:l[0].startsWith('Collection') || l[0].startsWith('Product'),
+  tip:`<b>${l[0]}</b><div class="r"><span>Pages</span><span>${fmtI(l[7])}</span></div>
+       <div class="r"><span>Cost</span><span>${money(l[1])}</span></div>
+       <div class="r"><span>Clicks</span><span>${fmtI(l[3])}</span></div>
+       <div class="r"><span>CTR</span><span>${l[5]}%</span></div>
+       <div class="r"><span>CPC</span><span>₹${l[6]}</span></div>`
+})), {f:v => v.toFixed(1)+'%', labW:150, rowH:32, aria:'Share of landing page spend by page type'});
+
+legend('lg-lp2', [{c:C.s1,l:'Click-through rate'},{c:C.s3,l:'Cost per click'}]);
+const lp4 = LPTYPE.slice(0,4);
+hbars('ch-lp-ctr', lp4.map(l => ({
+  l:l[0], v:l[5], c:C.s1, hi:l[0].startsWith('Collection'),
+  tip:`<b>${l[0]}</b><div class="r"><span>CTR</span><span>${l[5]}%</span></div><div class="r"><span>Clicks</span><span>${fmtI(l[3])}</span></div>`
+})), {f:v => v.toFixed(2)+'%', labW:150, rowH:28, aria:'Click-through rate by page type'});
+hbars('ch-lp-cpc', lp4.map(l => ({
+  l:l[0], v:l[6], c:C.s3, hi:l[0].startsWith('Collection'),
+  tip:`<b>${l[0]}</b><div class="r"><span>CPC</span><span>₹${l[6]}</span></div><div class="r"><span>Cost</span><span>${money(l[1])}</span></div>`
+})), {f:v => '₹' + v.toFixed(2), labW:150, rowH:28, aria:'Cost per click by page type'});
+
+table('tb-coll',
+  [{t:'Collection'},{t:'Cost',n:1},{t:'Clicks',n:1},{t:'CTR',n:1},{t:'CPC',n:1}],
+  COLL.map(c => [c[0], money(c[1]), fmtI(c[2]), c[4]+'%', '₹'+c[5]]));
+
+table('tb-lpstats',
+  [{t:'Measure'},{t:'Pages',n:1},{t:'Share',n:1},{t:'Detail',n:1}],
+  [['Top 21 pages','21','0.5%','25% of cost'],
+   ['Top 72 pages','72','1.7%','50% of cost'],
+   ['Top 251 pages','251','6.0%','75% of cost'],
+   ['Top 672 pages','672','16.0%','90% of cost'],
+   ['Pages with 0 clicks','917','21.9%','2,13,043 impressions'],
+   ['Geo leak — UAE','—','5.1%','₹3,86,549'],
+   ['Geo leak — Angola','—','0.2%','₹11,772 at ₹34.83 CPC']]);
+
+// 07 audience — heatmap
+const flat = HEAT.flat(), hmax = Math.max(...flat), hmin = Math.min(...flat);
+const RAMP = ['#2b2412','#4a3c17','#6b5619','#8d711f','#af9128','#cbab3d','#e2c563'];
+const rampAt = v => RAMP[Math.min(RAMP.length-1, Math.floor(((v - hmin)/(hmax - hmin)) ** 0.75 * RAMP.length))];
+(function heatmap(){
+  const W = 940, cellH = 26, padL = 46, padT = 22, cw = (W - padL - 6)/24;
+  const H = padT + HEAT.length * cellH + 12;
+  const svg = el('svg', {viewBox:`0 0 ${W} ${H}`, role:'img', 'aria-label':'Impressions by day of week and hour of day'});
+  for (let h = 0; h < 24; h += 2){
+    const t = el('text', {x:padL + h*cw + cw/2, y:12, class:'tick', 'text-anchor':'middle'});
+    t.textContent = h === 0 ? '12a' : h === 12 ? '12p' : (h % 12) + (h < 12 ? 'a' : 'p');
+    svg.appendChild(t);
+  }
+  HEAT.forEach((row, d) => {
+    const t = el('text', {x:padL - 10, y:padT + d*cellH + cellH/2 + 4, class:'tick', 'text-anchor':'end'});
+    t.textContent = DAYS[d]; svg.appendChild(t);
+    row.forEach((v, h) => {
+      const g = el('g');
+      g.appendChild(el('rect', {x:padL + h*cw + 1, y:padT + d*cellH + 1, width:cw - 2, height:cellH - 2, rx:3, fill:rampAt(v)}));
+      const hit = el('rect', {x:padL + h*cw, y:padT + d*cellH, width:cw, height:cellH, class:'hit'});
+      const lbl = h === 0 ? '12 AM' : h === 12 ? '12 PM' : (h % 12) + (h < 12 ? ' AM' : ' PM');
+      bindTip(hit, `<b>${DAYS[d]} · ${lbl}</b><div class="r"><span>Impressions</span><span>${fmtI(v)}</span></div>
+        <div class="r"><span>vs. week peak</span><span>${(v/hmax*100).toFixed(0)}%</span></div>`);
+      g.appendChild(hit); svg.appendChild(g);
+    });
+  });
+  document.getElementById('ch-heat').appendChild(svg);
+  document.getElementById('sc-heat').innerHTML =
+    `<span>${fmtI(hmin)}</span><span class="bar">${RAMP.map(c=>`<i style="background:${c}"></i>`).join('')}</span><span>${fmtI(hmax)} impressions</span>
+     <span style="margin-left:10px;color:var(--ink-3)">Peak: Tuesday 10 PM · Quietest: Monday 4 AM</span>`;
+})();
+
+table('tb-daypart',
+  [{t:'Daypart'},{t:'Impressions',n:1},{t:'Share',n:1}],
+  [['14:00–18:00','1,48,20,611','24.1%'],['18:00–22:00','1,38,77,553','22.6%'],['10:00–14:00','1,32,99,417','21.7%'],
+   ['22:00–00:00','80,27,539','13.1%'],['00:00–06:00','59,06,039','9.6%'],['06:00–10:00','54,50,236','8.9%']]);
+
+// demographics
+legend('lg-demo', [{c:C.s2,l:'Male'},{c:C.s5,l:'Female'}]);
+(function pyramid(){
+  const W = MOB ? 360 : 620, rowH = MOB ? 30 : 34, padT = 6, mid = W/2, H = DEMO.length * rowH + padT + 14;
+  const max = Math.max(...DEMO.flatMap(d => [d[1], d[2]]));
+  const half = mid - (MOB ? 40 : 46);
+  const svg = el('svg', {viewBox:`0 0 ${W} ${H}`, role:'img', 'aria-label':'Impressions by age and gender'});
+  DEMO.forEach((d, i) => {
+    const y = padT + i*rowH, bh = 15;
+    const wm = (d[1]/max) * half, wf = (d[2]/max) * half;
+    svg.appendChild(el('rect', {x:mid - 24 - wm, y:y + rowH/2 - bh/2, width:wm, height:bh, rx:4, fill:C.s2}));
+    svg.appendChild(el('rect', {x:mid + 24, y:y + rowH/2 - bh/2, width:wf, height:bh, rx:4, fill:C.s5}));
+    const lb = el('text', {x:mid, y:y + rowH/2 + 4, class:'lab-in', 'text-anchor':'middle'});
+    lb.textContent = d[0]; svg.appendChild(lb);
+    const lm = el('text', {x:mid - 28 - wm, y:y + rowH/2 + 4, class:'lab-mut', 'text-anchor':'end'});
+    lm.textContent = fmtI(d[1]); svg.appendChild(lm);
+    const lf = el('text', {x:mid + 28 + wf, y:y + rowH/2 + 4, class:'lab-mut'});
+    lf.textContent = fmtI(d[2]); svg.appendChild(lf);
+    const tot = d[1] + d[2];
+    const hit = el('rect', {x:0, y:y, width:W, height:rowH, class:'hit'});
+    bindTip(hit, `<b>Age ${d[0]}</b><div class="r"><span><i style="background:${C.s2}"></i>Male</span><span>${fmtI(d[1])}</span></div>
+      <div class="r"><span><i style="background:${C.s5}"></i>Female</span><span>${fmtI(d[2])}</span></div>
+      <div class="r"><span>Share of known</span><span>${(tot/2531371*100).toFixed(2)}%</span></div>`);
+    svg.appendChild(hit);
+  });
+  document.getElementById('ch-demo').appendChild(svg);
+})();
+
+// device — two single-series panels, never one shared scale
+legend('lg-dev', [{c:C.s1,l:'Share of spend'},{c:C.s3,l:'Conversion rate'}]);
+const devTip = d => `<b>${d[0]}</b><div class="r"><span>Cost</span><span>${money(d[1])} · ${d[2]}%</span></div>
+       <div class="r"><span>Clicks</span><span>${fmtI(d[3])}</span></div>
+       <div class="r"><span>Conversions</span><span>${fmtI(d[4])}</span></div>
+       <div class="r"><span>CPC</span><span>₹${d[5]}</span></div>
+       <div class="r"><span>Conv. rate</span><span>${d[6]}%</span></div>
+       <div class="r"><span>CPA</span><span>₹${fmtI(d[7])}</span></div>`;
+hbars('ch-dev-spend', DEV.map(d => ({l:d[0], v:d[2], c:C.s1, hi:d[0].startsWith('Mobile'), tip:devTip(d)})),
+  {f:v => v.toFixed(1)+'%', labW:118, rowH:28, aria:'Device share of spend'});
+hbars('ch-dev-cvr', DEV.map(d => ({l:d[0], v:d[6], c:C.s3, hi:d[0].startsWith('Computers'), tip:devTip(d)})),
+  {f:v => v.toFixed(2)+'%', labW:118, rowH:28, aria:'Device conversion rate'});
+
+table('tb-dev',
+  [{t:'Device'},{t:'Cost',n:1},{t:'% spend',n:1},{t:'Clicks',n:1},{t:'Conv.',n:1},{t:'CPC',n:1},{t:'Conv. rate',n:1},{t:'CPA',n:1}],
+  DEV.map(d => [d[0], money(d[1]), d[2]+'%', fmtI(d[3]), fmtI(d[4]), '₹'+d[5], d[6]+'%', '₹'+fmtI(d[7])]));
+
+// local
+const LOCAL = [['Driving directions',434,32.57],['Store visits',54,261.80],['Website visits',28,504.89],['Call clicks',27,523.60]];
+hbars('ch-local', LOCAL.map(l => ({
+  l:l[0], v:l[1], c:l[0] === 'Driving directions' ? C.s3 : C.s1, hi:l[0] === 'Driving directions',
+  tip:`<b>${l[0]}</b><div class="r"><span>Actions</span><span>${l[1]}</span></div>
+       <div class="r"><span>Rate vs local reach</span><span>${(l[1]/72114*100).toFixed(3)}%</span></div>
+       <div class="r"><span>Cost per action</span><span>₹${l[2]}</span></div>`
+})), {f:v => fmtI(v), labW:132, rowH:32, aria:'Local actions from the Indiranagar showroom'});
+
+table('tb-local',
+  [{t:'Measure'},{t:'Value',n:1},{t:'Context',n:1}],
+  [['Local reach (impressions)','72,114','0.107% of account impressions'],
+   ['Combined local spend','₹14,137','0.22% of account spend'],
+   ['Total local actions','543','0.753% of local reach'],
+   ['Cost per local action','₹26.03','vs ₹896 blended CPA'],
+   ['Effective local CPM','₹196.03','—']]);
+
+/* nav highlight */
+const secs = [...document.querySelectorAll('section')];
+const links = [...document.querySelectorAll('.topbar nav a')];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){
+    links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+  }
+}), {rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s => io.observe(s));
+document.addEventListener('scroll', hideTip, {passive:true});
+</script>
+</body>
+</html>
